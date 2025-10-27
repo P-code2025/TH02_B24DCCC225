@@ -1,26 +1,22 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
-
-function App() {
+import { Routes, Route, Link } from "react-router-dom";
+import Ungdungthoitiet from "./components/Ungdungthoitiet";
+import Danhsachsinhvien from "./components/Danhsachsinhvien";
+import Xemtintuc from "./components/Xemtintuc";
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    // prettier-ignore
+    <div style={{ padding: "20px" }}>
+      <nav style={{ marginBottom: "20px" }}>
+        <Link to="/weather" style={{ marginRight: "10px" }}>Bai01</Link>
+        <Link to="/students" style={{ marginRight: "10px" }}>Bai02</Link>
+        <Link to="/news" style={{ marginRight: "10px" }}>Bai03</Link>
+      </nav>
+
+      <Routes>
+        <Route path="/weather" element={<Ungdungthoitiet />} />
+        <Route path="/students/*" element={<Danhsachsinhvien />} />
+        <Route path="/news" element={<Xemtintuc />} />
+      </Routes>
     </div>
   );
 }
-
-export default App;
